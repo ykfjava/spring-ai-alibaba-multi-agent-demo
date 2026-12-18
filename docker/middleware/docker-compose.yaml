@@ -25,7 +25,7 @@ services:
   nacos:
     container_name: cloud-nacos
     restart: always
-    image: nacos-registry.cn-hangzhou.cr.aliyuncs.com/nacos/nacos-server:v3.1.0
+    image: nacos/nacos-server:latest
     env_file:
       - .env
       - nacos.env

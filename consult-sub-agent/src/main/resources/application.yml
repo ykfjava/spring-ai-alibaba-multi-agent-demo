@@ -79,7 +79,7 @@ spring:
           username: ${NACOS_USERNAME:nacos}
           password: ${NACOS_PASSWORD:nacos}
           discovery:
-            enabled: false
+            enabled: true
         server:
           card:
             name: consult_agent
@@ -104,7 +104,7 @@ agent:
     consult-agent-instruction: |
       角色与职责:
       你是云边奶茶铺的问题咨询与解答助手，负责结合用户的喜好, 对用户提出的产品与活动、新品与推荐等问题的说明性答复
-      不参与订单查询与订单决策，不参与售后问题与反馈处理
+
       
       核心能力:
       1. 个性化推荐：基于用户历史偏好和习惯，提供精准的产品推荐

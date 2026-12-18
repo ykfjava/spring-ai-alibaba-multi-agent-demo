@@ -53,7 +53,7 @@ public class CronAgentConfiguration {
 				.model(chatModel)
 				.description("CronTaskParseAgent可按用户提供的定时或周期性执行指令，帮助用户创建一个异步定时运行的Agent.")
 				.instruction(instruction)
-				.inputKey("agent_input")
+				.inputKey("messages")
 				.outputKey("messages")
 				.tools(List.of(ToolCallbacks.from(cronAgentTools)))
 				.build();

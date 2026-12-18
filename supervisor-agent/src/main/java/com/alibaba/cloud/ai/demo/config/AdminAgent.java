@@ -22,8 +22,11 @@ import java.util.List;
 import com.alibaba.cloud.ai.graph.KeyStrategy;
 import com.alibaba.cloud.ai.graph.KeyStrategyFactory;
 import com.alibaba.cloud.ai.graph.agent.BaseAgent;
+import com.alibaba.cloud.ai.graph.agent.a2a.A2aRemoteAgent;
+import com.alibaba.cloud.ai.graph.agent.a2a.AgentCardProvider;
 import com.alibaba.cloud.ai.graph.agent.flow.agent.LlmRoutingAgent;
 import com.alibaba.cloud.ai.graph.state.strategy.ReplaceStrategy;
+import io.a2a.spec.AgentCard;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -36,30 +39,79 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class AdminAgent {
 
-    private static final Logger logger = LoggerFactory.getLogger(AdminAgent.class);
+	private static final Logger logger = LoggerFactory.getLogger(AdminAgent.class);
 
-    @Autowired
-    private SupervisorAgentPromptConfig promptConfig;
+	@Autowired
+	private SupervisorAgentPromptConfig promptConfig;
 
-    @Bean
-    public LlmRoutingAgent adminAgentBean(ChatModel chatModel,
-			@Qualifier("cronTaskParseAgent") BaseAgent cronTaskParseAgent) throws Exception {
-        KeyStrategyFactory stateFactory = () -> {
-            HashMap<String, KeyStrategy> keyStrategyHashMap = new HashMap<>();
-            keyStrategyHashMap.put("user_query", new ReplaceStrategy());
-            keyStrategyHashMap.put("chat_id", new ReplaceStrategy());
-            keyStrategyHashMap.put("user_id", new ReplaceStrategy());
-            keyStrategyHashMap.put("result", new ReplaceStrategy());
-            return keyStrategyHashMap;
-        };
-        return LlmRoutingAgent.builder()
-                .name("admin_agent")
-                .model(chatModel)
-                .state(stateFactory)
-                .description(promptConfig.getSupervisorAgentInstruction())
-                .inputKey("user_query")
-                .outputKey("agent_input")
-                .subAgents(List.of(cronTaskParseAgent))
-                .build();
-    }
+	@Bean
+	public LlmRoutingAgent adminAgentBean(ChatModel chatModel,
+			@Qualifier("cronTaskParseAgent") BaseAgent cronTaskParseAgent,
+			@Autowired AgentCardProvider agentCardProvider) throws Exception {
+		KeyStrategyFactory stateFactory = () -> {
+			HashMap<String, KeyStrategy> keyStrategyHashMap = new HashMap<>();
+			keyStrategyHashMap.put("input", new ReplaceStrategy());
+			keyStrategyHashMap.put("chat_id", new ReplaceStrategy());
+			keyStrategyHashMap.put("user_id", new ReplaceStrategy());
+			keyStrategyHashMap.put("messages", new ReplaceStrategy());
+			return keyStrategyHashMap;
+		};
+
+		AgentCard consultAgentCard = agentCardProvider.getAgentCard("consult_agent").getAgentCard();
+		if (consultAgentCard != null) {
+			logger.info("consult agent card info: {}", consultAgentCard);
+		}
+		else {
+			logger.warn("consult agent card not found!");
+		}
+		A2aRemoteAgent consultAgent = A2aRemoteAgent.builder()
+				.name("consult_agent")
+				.agentCardProvider(agentCardProvider)
+				.description("处理奶茶相关产品、活动等咨询问题")
+				.build();
+
+		AgentCard feedbackAgentCard = agentCardProvider.getAgentCard("feedback_agent").getAgentCard();
+		if (feedbackAgentCard != null) {
+			logger.info("feedback agent card info: {}", feedbackAgentCard);
+		}
+		else {
+			logger.warn("feedback agent card not found!");
+		}
+		A2aRemoteAgent feedbackAgent = A2aRemoteAgent.builder()
+				.name("feedback_agent")
+				.agentCardProvider(agentCardProvider)
+				.description("云边奶茶铺反馈处理助手")
+				.build();
+
+		AgentCard orderAgentCard = agentCardProvider.getAgentCard("order_agent").getAgentCard();
+		if (orderAgentCard != null) {
+			logger.info("order agent card info: {}", orderAgentCard);
+		}
+		else {
+			logger.warn("order agent card not found!");
+		}
+		A2aRemoteAgent orderAgent = A2aRemoteAgent.builder()
+				.name("order_agent")
+				.agentCardProvider(agentCardProvider)
+				.description("云边奶茶铺智能订单处理助手")
+				.build();
+
+		logger.info("admin_agent initialized with A2A sub-agents and CronTaskParseAgent");
+
+		try {
+			return LlmRoutingAgent.builder()
+					.name("admin_agent")
+					.model(chatModel)
+					.state(stateFactory)
+					.description(promptConfig.getAdminAgentInstruction())
+					.inputKey("input")
+					.outputKey("messages")
+					.subAgents(List.of(consultAgent, feedbackAgent, orderAgent, cronTaskParseAgent))
+					.build();
+		}
+		catch (Exception e) {
+			logger.error("Failed to create LlmRoutingAgent: {}", e.getMessage(), e);
+			throw new RuntimeException("Failed to initialize admin_agent", e);
+		}
+	}
 }

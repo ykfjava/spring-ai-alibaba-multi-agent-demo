@@ -33,6 +33,11 @@ public class SupervisorAgentPromptConfig {
 
     private String schedulingAgentInstruction;
 
+    /**
+     * Admin 网关：包含业务子智能体 + Cron 定时解析 Agent 的路由说明
+     */
+    private String adminAgentInstruction;
+
     public String getSupervisorAgentInstruction() {
         return supervisorAgentInstruction;
     }
@@ -47,5 +52,13 @@ public class SupervisorAgentPromptConfig {
 
     public void setSchedulingAgentInstruction(String schedulingAgentInstruction) {
         this.schedulingAgentInstruction = schedulingAgentInstruction;
+    }
+
+    public String getAdminAgentInstruction() {
+        return adminAgentInstruction;
+    }
+
+    public void setAdminAgentInstruction(String adminAgentInstruction) {
+        this.adminAgentInstruction = adminAgentInstruction;
     }
 }

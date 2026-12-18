@@ -1,0 +1,22 @@
+[
+  {"query": "请帮我创建一个基于流场的算法艺术作品，使用p5.js实现粒子系统，要求有颜色渐变和动态变化", "should_trigger": true},
+  {"query": "我需要一个使用种子随机性的生成艺术作品，要有交互式参数调节功能", "should_trigger": true},
+  {"query": "请用p5.js帮我实现一个粒子运动的算法艺术，要求有噪声场和可调节参数", "should_trigger": true},
+  {"query": "创建一个具有递归结构的算法艺术作品，使用黄金比例进行分支", "should_trigger": true},
+  {"query": "生成一个基于量子谐波的算法艺术，要求有波的干涉图案", "should_trigger": true},
+  {"query": "帮我创建一个随机过程结晶成有序结构的算法艺术", "should_trigger": true},
+  {"query": "请实现一个具有力场动态的算法艺术作品，通过矢量场可视化不可见的力", "should_trigger": true},
+  {"query": "用p5.js创建一个具有参数变化和控制混沌的算法艺术", "should_trigger": true},
+  {"query": "设计一个具有数学关系和涌现行为的算法艺术哲学", "should_trigger": true},
+  {"query": "请创建一个具有随机性和数学美的算法艺术作品", "should_trigger": true},
+  {"query": "写一个JavaScript函数计算斐波那契数列", "should_trigger": false},
+  {"query": "帮我设计一个网站的登录页面", "should_trigger": false},
+  {"query": "创建一个Excel表格来跟踪项目进度", "should_trigger": false},
+  {"query": "用Python写一个机器学习模型来预测股票价格", "should_trigger": false},
+  {"query": "设计一个移动应用的用户界面", "should_trigger": false},
+  {"query": "写一个Java程序来实现快速排序算法", "should_trigger": false},
+  {"query": "帮我创建一个PPT演示文稿", "should_trigger": false},
+  {"query": "用CSS设计一个动画效果", "should_trigger": false},
+  {"query": "创建一个Python脚本来自动化文件整理", "should_trigger": false},
+  {"query": "设计一个数据库模式来存储用户信息", "should_trigger": false}
+]
